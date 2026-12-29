@@ -1,0 +1,135 @@
+{
+ "training seasons": {
+  "in use now": {
+   "points": 118.83,
+   "gap": 18.26,
+   "give": 1.02,
+   "better": 8,
+   "pickups": 4.7
+  },
+  "no pickups": {
+   "points": 100.57,
+   "gap": 0.0,
+   "give": 0.0,
+   "better": 0,
+   "pickups": 0.0
+  },
+  "same planner, season averages": {
+   "points": 111.78,
+   "gap": 11.21,
+   "give": 0.62,
+   "better": 8,
+   "pickups": 4.8
+  },
+  "this week only": {
+   "points": 111.08,
+   "gap": 10.51,
+   "give": 1.4,
+   "better": 8,
+   "pickups": 5.0
+  },
+  "pickups worth 1.5 or more": {
+   "points": 118.26,
+   "gap": 17.7,
+   "give": 1.09,
+   "better": 8,
+   "pickups": 4.1
+  },
+  "three a week": {
+   "points": 115.9,
+   "gap": 15.33,
+   "give": 1.0,
+   "better": 8,
+   "pickups": 2.9
+  }
+ },
+ "unseen seasons": {
+  "in use now": {
+   "points": 125.06,
+   "gap": 16.41,
+   "give": 1.57,
+   "better": 2,
+   "pickups": 4.9
+  },
+  "no pickups": {
+   "points": 108.65,
+   "gap": 0.0,
+   "give": 0.0,
+   "better": 0,
+   "pickups": 0.0
+  },
+  "same planner, season averages": {
+   "points": 116.88,
+   "gap": 8.23,
+   "give": 0.01,
+   "better": 2,
+   "pickups": 4.6
+  },
+  "this week only": {
+   "points": 121.59,
+   "gap": 12.94,
+   "give": 1.28,
+   "better": 2,
+   "pickups": 5.0
+  },
+  "pickups worth 1.5 or more": {
+   "points": 124.64,
+   "gap": 15.99,
+   "give": 1.13,
+   "better": 2,
+   "pickups": 4.3
+  },
+  "three a week": {
+   "points": 122.74,
+   "gap": 14.09,
+   "give": 1.42,
+   "better": 2,
+   "pickups": 3.0
+  }
+ },
+ "seasons": 10,
+ "all": {
+  "in use now": {
+   "points": 120.07,
+   "gap": 17.89,
+   "give": 0.87,
+   "better": 10,
+   "pickups": 4.7
+  },
+  "no pickups": {
+   "points": 102.18,
+   "gap": 0.0,
+   "give": 0.0,
+   "better": 0,
+   "pickups": 0.0
+  },
+  "same planner, season averages": {
+   "points": 112.8,
+   "gap": 10.61,
+   "give": 0.63,
+   "better": 10,
+   "pickups": 4.7
+  },
+  "this week only": {
+   "points": 113.18,
+   "gap": 11.0,
+   "give": 1.17,
+   "better": 10,
+   "pickups": 5.0
+  },
+  "pickups worth 1.5 or more": {
+   "points": 119.54,
+   "gap": 17.35,
+   "give": 0.91,
+   "better": 10,
+   "pickups": 4.2
+  },
+  "three a week": {
+   "points": 117.27,
+   "gap": 15.08,
+   "give": 0.83,
+   "better": 10,
+   "pickups": 3.0
+  }
+ }
+}

@@ -1,0 +1,66 @@
+name: Update the site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Every morning, in UTC: about 7 AM and 10 AM Eastern in winter. The second run catches stats that arrive late.
+  schedule:
+    - cron: '17 12 * * *'
+    - cron: '41 14 * * *'
+
+permissions:
+  contents: read
+  actions: write # to keep the schedule on: GitHub turns it off after 60 days without a change
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      public: ${{ steps.who.outputs.public }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: pip install -q -r requirements.txt
+      # Finished seasons never change, so they're downloaded once and kept.
+      - uses: actions/cache@v5
+        with:
+          path: |
+            cache/skaters-2024.*
+            cache/skaters-2025.*
+          key: seasons-2024-2025
+      - name: Work out today's numbers
+        run: python3 -m hockey.shared
+      - name: Tests
+        run: node --test tests/engine.test.cjs
+      # The site goes online only while the project is public.
+      - id: who
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = false ]; then echo public=true >> "$GITHUB_OUTPUT"; else echo "Private for now, so nothing goes online."; fi
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/update.yml/enable" || true
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.who.outputs.public == 'true'
+        with:
+          path: site
+  online:
+    needs: build
+    if: needs.build.outputs.public == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.go.outputs.page_url }}
+    steps:
+      - id: go
+        uses: actions/deploy-pages@v5
