@@ -4,7 +4,7 @@ python3 -m hockey.shared
 
 Projections are kept stat by stat, so the visitor's browser can apply any points league's scoring. No fantasy team is in the file.
 """
-import json, os
+import json, os, re
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
@@ -133,6 +133,9 @@ def page():
     with open(os.path.join(here, '..', 'page', 'index.html')) as f:
         s = f.read()
     assert s.count('<script>\n{') == 1
+    about = 'Paste your ESPN fantasy hockey league and get your own plan: pickups, lineup fixes, breakouts and trades.'
+    s, n = re.subn(r'<meta name="claude:search"[^>]*>', f'<meta name="description" content="{about}"><meta property="og:title" content="Hockey pickup planner"><meta property="og:description" content="{about}">', s)
+    assert n == 1
     with open(os.path.join(here, 'index.html'), 'w') as f:
         f.write(s.replace('<script>\n{', '<script src="engine.js"></script>\n<script>\n{'))
 
