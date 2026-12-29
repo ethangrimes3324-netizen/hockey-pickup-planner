@@ -19,5 +19,7 @@ test('lineups match trying every combination, for center and wing spots too', ()
 test('league links', () => {
   assert.deepEqual(H.readLink('https://fantasy.espn.com/hockey/team?leagueId=123456&teamId=4&seasonId=2027'), {league: '123456', team: 4});
   assert.deepEqual(H.readLink(' 123456 '), {league: '123456', team: null});
-  for (const bad of ['', 'my league', 'https://fantasy.espn.com/football/league?leagueId=55', 'https://hockey.fantasysports.yahoo.com/hockey/12345']) assert.throws(() => H.readLink(bad), H.Problem);
+  for (const t of ['123 456 789', '123,456,789', '123456789.', 'League ID: 123456789', 'https://fantasy.espn.com/hockey/league/123456789?seasonId=2027', 'My league https://fantasy.espn.com/hockey/league/join?leagueId=123456789&inviteId=0a1b-2255555555', '１２３４５６７８９']) assert.equal(H.readLink(t).league, '123456789', t);
+  for (const t of ['league 123456789 team 4', 'https://fantasy.espn.com/hockey/team?leagueId%3D123456789%26teamId%3D4', 'https://fantasy.espn.com/mobile/hockey/123456789/team/4']) assert.deepEqual(H.readLink(t), {league: '123456789', team: 4}, t);
+  for (const bad of ['', 'https://www.espn.com/fantasy/hockey/', 'https://www.espn.com/fantasy/hockey/?ex_cid=112233', 'my league', 'https://fantasy.espn.com/football/league?leagueId=55', 'https://hockey.fantasysports.yahoo.com/hockey/12345']) assert.throws(() => H.readLink(bad), H.Problem);
 });

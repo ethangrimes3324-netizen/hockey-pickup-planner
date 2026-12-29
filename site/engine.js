@@ -14,11 +14,16 @@ class Problem extends Error {}
 
 // ---- reading what someone typed, and their league ----
 const readLink = text => {
-  const t = String(text || '').trim(), l = /leagueId=(\d+)/i.exec(t) || /^\D*(\d{2,})\D*$/.exec(t), m = /teamId=(\d+)/i.exec(t);
-  if (/fantasy\.espn\.com\/(football|basketball|baseball|womens-basketball)/i.test(t)) throw new Problem('That’s a league for another sport. This tool only does hockey.');
+  let t = String(text || '').normalize('NFKC').trim();
+  try {t = decodeURIComponent(t)} catch {}
+  if (/espn\.com\/(fantasy\/)?(football|basketball|baseball|womens-basketball)/i.test(t)) throw new Problem('That’s a league for another sport. This tool only does hockey.');
   if (/yahoo|sleeper|fantrax|cbssports/i.test(t)) throw new Problem('This only works with ESPN leagues for now.');
-  if (!l) throw new Problem('I couldn’t find a league number in that. Open your league on ESPN and copy the whole address.');
-  return {league: l[1], team: m ? +m[1] : null};
+  const m = /team(?:Id)?\W{0,3}(\d{1,3})(?!\d)/i.exec(t), named = /league(?:\s*(?:Id|number|no\.?))?\W{0,3}(\d{2,})/i.exec(t), link = /https?:|espn\.com/i.test(t);
+  // no "leagueId=": the longest number that could be one, allowing 123 456 789 and 123,456,789
+  const loose = [...(link ? (/espn\.com\/[^?#]*/i.exec(t) || [''])[0] : t.replace(/(\d)[ ,.](?=\d{3}(?!\d))/g, '$1')).matchAll(/\d{4,}/g)].map(x => x[0]).sort((a, b) => b.length - a.length)[0];
+  const id = (!/\d[ ,.]\d{3}/.test(t) || link) && named?.[1] || loose || (/^\d{2,3}$/.test(t) ? t : null);
+  if (!id) throw new Problem(link ? 'That link doesn’t say which league it is. In ESPN, open your own league or team first, then copy the address from there.' : 'I couldn’t find a league number in that. Open your league on ESPN and copy the whole address, or just type the number after “leagueId=”.');
+  return {league: id, team: m ? +m[1] : null};
 };
 const ask = async (url, filter) => {
   let r;
